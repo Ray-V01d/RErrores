@@ -3,15 +3,27 @@
 Programas de consola para propagar errores de medición (laboratorio de física).
 Cada módulo sirve como programa, como biblioteca y como pieza de una GUI.
 
-## Consola
+## Instalación (comandos directos)
 
 ```
-python -m manejo_errores.suma 5 0.1 3 0.2     # x ± dx ; y ± dy
-python -m manejo_errores.suma                  # sin argumentos: los pide por teclado
-python -m manejo_errores suma 5 0.1 3 0.2      # despachador
-python -m manejo_errores.gauss 9.8 9.7 9.9 9.8 # datos de una medida
-python -m manejo_errores.suma --ascii 5 0.1 3 0.2   # salida solo ASCII: 8.0 +/- 0.2
-python -m manejo_errores.suma --help
+pipx install .          # desde la raíz del repo; deja los comandos disponibles en todo el sistema
+suma 5 0.1 3 0.2        # x ± dx ; y ± dy
+suma                    # sin argumentos: pide los datos por teclado
+gauss 9.8 9.7 9.9 9.8   # datos de una medida
+suma --ascii 5 0.1 3 0.2    # salida solo ASCII: 8.0 +/- 0.2
+suma --help
+```
+
+Para actualizar tras un `git pull`: `pipx install --force .`. Para quitarlo: `pipx uninstall manejo-de-errores`.
+Comandos: `angulo constante coseno division exponencial gauss logaritmo porcentaje potencia
+producto resta seno suma tangente` (y `manejo-errores <operación> ...`).
+No hay comando `ln` a propósito: chocaría con el `ln` del sistema; usa `logaritmo`.
+
+## Sin instalar
+
+```
+python -m manejo_errores.suma 5 0.1 3 0.2
+python -m manejo_errores suma 5 0.1 3 0.2      
 ```
 
 Los datos pueden separarse con espacios, `;` o `±`. Los errores se imprimen en
@@ -25,18 +37,16 @@ lleva 1 cifra (2 si empieza en 1) y el valor se redondea al mismo decimal:
 Con `--ascii` (o si la terminal no admite Unicode) se imprime `+/-`, sin tildes ni símbolos
 como `θ`. Desde Python: `formatear_resultado(valor, error, ascii=False)` en `manejo_errores.comun`.
 
-| Módulo | Parámetros |
+| Comando | Parámetros |
 | --- | --- |
 | `angulo` | `x` (cm, entre -69 y 69) |
 | `constante` | `a x dx` |
-| `cos`, `sin`, `tangente` | `θ dθ` (radianes) |
-| `exp`, `ln` | `x dx` |
+| `coseno`, `seno`, `tangente` | `θ dθ` (radianes) |
+| `exponencial`, `logaritmo` | `x dx` |
 | `suma`, `resta`, `producto`, `division` | `x dx y dy` |
 | `potencia` | `x dx n` |
 | `porcentaje` | `v_teorico v_experimental` |
 | `gauss` | `d1 d2 ... dn` (mínimo 2) |
-
-Con `pip install -e .` también queda el comando `manejo-errores suma 5 0.1 3 0.2`.
 
 ## Biblioteca
 

@@ -14,6 +14,20 @@ dependencies = []
 
 [project.scripts]
 manejo-errores = "manejo_errores.__main__:main"
+angulo = "manejo_errores.angulo:main"
+constante = "manejo_errores.constante:main"
+coseno = "manejo_errores.cos:main"
+division = "manejo_errores.division:main"
+exponencial = "manejo_errores.exp:main"
+gauss = "manejo_errores.gauss:main"
+logaritmo = "manejo_errores.ln:main"
+porcentaje = "manejo_errores.porcentaje:main"
+potencia = "manejo_errores.potencia:main"
+producto = "manejo_errores.producto:main"
+resta = "manejo_errores.resta:main"
+seno = "manejo_errores.sin:main"
+suma = "manejo_errores.suma:main"
+tangente = "manejo_errores.tangente:main"
 
 [tool.setuptools]
 packages = ["manejo_errores"]
