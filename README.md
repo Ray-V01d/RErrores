@@ -1,4 +1,4 @@
-# manejo-de-errores
+# RErrores
 
 Programas de consola para propagar errores de medición (laboratorio de física).
 Cada módulo sirve como programa, como biblioteca y como pieza de una GUI.
@@ -14,16 +14,16 @@ suma --ascii 5 0.1 3 0.2    # salida solo ASCII: 8.0 +/- 0.2
 suma --help
 ```
 
-Para actualizar tras un `git pull`: `pipx install --force .`. Para quitarlo: `pipx uninstall manejo-de-errores`.
+Para actualizar tras un `git pull`: `pipx install --force .`. Para quitarlo: `pipx uninstall r-errores`.
 Comandos: `angulo constante coseno division exponencial gauss logaritmo porcentaje potencia
-producto resta seno suma tangente` (y `manejo-errores <operación> ...`).
+producto resta seno suma tangente` (y `errores <operación> ...`).
 No hay comando `ln` a propósito: chocaría con el `ln` del sistema; usa `logaritmo`.
 
 ## Sin instalar
 
 ```
-python -m manejo_errores.suma 5 0.1 3 0.2
-python -m manejo_errores suma 5 0.1 3 0.2      
+python -m r_errores.suma 5 0.1 3 0.2
+python -m r_errores suma 5 0.1 3 0.2      # despachador
 ```
 
 Los datos pueden separarse con espacios, `;` o `±`. Los errores se imprimen en
@@ -35,7 +35,7 @@ Los resultados salen con cifras significativas (convención de laboratorio): el 
 lleva 1 cifra (2 si empieza en 1) y el valor se redondea al mismo decimal:
 `8.0 ± 0.2`, `9.812 ± 0.012`, `(3.20 ± 0.10)e-6`.
 Con `--ascii` (o si la terminal no admite Unicode) se imprime `+/-`, sin tildes ni símbolos
-como `θ`. Desde Python: `formatear_resultado(valor, error, ascii=False)` en `manejo_errores.comun`.
+como `θ`. Desde Python: `formatear_resultado(valor, error, ascii=False)` en `r_errores.comun`.
 
 | Comando | Parámetros |
 | --- | --- |
@@ -51,7 +51,7 @@ como `θ`. Desde Python: `formatear_resultado(valor, error, ascii=False)` en `ma
 ## Biblioteca
 
 ```python
-from manejo_errores.suma import suma_con_error
+from r_errores.suma import suma_con_error
 valor, error = suma_con_error(5, 0.1, 3, 0.2)
 ```
 
@@ -60,7 +60,7 @@ Las funciones no imprimen nada y lanzan `ValueError` con mensaje legible ante da
 ## Catálogo para una GUI (PySide6)
 
 ```python
-from manejo_errores.operaciones import OPERACIONES, calcular
+from r_errores.operaciones import OPERACIONES, calcular
 
 for clave, op in OPERACIONES.items():
     print(clave, op.titulo, op.formula, op.parametros, op.resultados)
@@ -71,7 +71,7 @@ except ValueError as e:
     print(e)  # mostrar en un QMessageBox o en una etiqueta
 ```
 
-`manejo_errores.comun.a_numero(texto)` convierte el texto de un `QLineEdit` a número finito y
+`r_errores.comun.a_numero(texto)` convierte el texto de un `QLineEdit` a número finito y
 `formatear_resultado(valor, error)` da el texto para mostrar en una etiqueta.
 
 ## Pruebas
