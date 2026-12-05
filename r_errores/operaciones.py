@@ -4,7 +4,7 @@ Catálogo de operaciones: la "caja" para interfaces gráficas (PySide6) y APIs
 Cada operación describe sus entradas y salidas para que una GUI pueda
 construir los campos sola, y se ejecuta con calcular(clave, *valores).
 
-    from manejo_errores.operaciones import OPERACIONES, calcular
+    from r_errores.operaciones import OPERACIONES, calcular
     valor, error = calcular("suma", 5, 0.1, 3, 0.2)
 
 Todas las operaciones lanzan ValueError con un mensaje legible ante datos

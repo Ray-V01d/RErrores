@@ -12,24 +12,24 @@ import math
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
 
-from manejo_errores import __main__ as despachador
-from manejo_errores.comun import a_ascii, formatear_resultado
-from manejo_errores import operaciones
-from manejo_errores.angulo import calcular_angulo
-from manejo_errores.constante import multiplicar_por_constante
-from manejo_errores.cos import coseno_con_error
-from manejo_errores.division import dividir_con_error
-from manejo_errores.exp import exponencial_con_error
-from manejo_errores.gauss import estadisticas
-from manejo_errores.ln import logaritmo_con_error
-from manejo_errores.porcentaje import error_relativo_porcentual
-from manejo_errores.potencia import potencia_con_error
-from manejo_errores.producto import producto_con_error
-from manejo_errores.resta import resta_con_error
-from manejo_errores.sin import seno_con_error
-from manejo_errores.suma import suma_con_error
-from manejo_errores.tangente import tangente_con_error
-from manejo_errores import angulo, gauss, ln, porcentaje, suma
+from r_errores import __main__ as despachador
+from r_errores.comun import a_ascii, formatear_resultado
+from r_errores import operaciones
+from r_errores.angulo import calcular_angulo
+from r_errores.constante import multiplicar_por_constante
+from r_errores.cos import coseno_con_error
+from r_errores.division import dividir_con_error
+from r_errores.exp import exponencial_con_error
+from r_errores.gauss import estadisticas
+from r_errores.ln import logaritmo_con_error
+from r_errores.porcentaje import error_relativo_porcentual
+from r_errores.potencia import potencia_con_error
+from r_errores.producto import producto_con_error
+from r_errores.resta import resta_con_error
+from r_errores.sin import seno_con_error
+from r_errores.suma import suma_con_error
+from r_errores.tangente import tangente_con_error
+from r_errores import angulo, gauss, ln, porcentaje, suma
 
 
 class TestCalculos(unittest.TestCase):
@@ -266,6 +266,18 @@ class TestLineaDeComandos(unittest.TestCase):
         self.assertIn("8.0", salida)
         codigo, _, _ = ejecutar(despachador.main, ["noexiste"])
         self.assertEqual(codigo, 1)
+
+    def test_despachador_acepta_los_nombres_de_los_comandos(self):
+        for nombre in ("seno", "sin"):
+            codigo, salida, _ = ejecutar(despachador.main, [nombre, "0", "0.1"])
+            self.assertEqual(codigo, 0)
+            self.assertIn("sin(x')", salida)
+
+    def test_ayuda_del_despachador_usa_los_nombres_de_los_comandos(self):
+        _, salida, _ = ejecutar(despachador.main, ["--help"])
+        self.assertIn("seno", salida)
+        self.assertIn("logaritmo", salida)
+        self.assertNotIn(" ln", salida)
 
 
 class TestCatalogo(unittest.TestCase):
