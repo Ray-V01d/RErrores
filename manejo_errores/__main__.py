@@ -16,6 +16,7 @@ def _ayuda(archivo=sys.stdout):
     print("Uso: python -m manejo_errores <operación> [parámetros...]", file=archivo)
     print("Operaciones:", ", ".join(sorted(OPERACIONES)), file=archivo)
     print("Sin parámetros, la operación los pide por teclado.", file=archivo)
+    print("Opción --ascii: salida solo con caracteres ASCII.", file=archivo)
     print("Ejemplo: python -m manejo_errores suma 5 0.1 3 0.2", file=archivo)
 
 
