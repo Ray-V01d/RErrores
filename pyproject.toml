@@ -15,21 +15,24 @@ dependencies = []
 [project.scripts]
 # Un comando por operación. Se evita "ln" (choca con el comando del sistema)
 # y "sin"/"cos"/"exp" se llaman seno/coseno/exponencial por claridad.
-errores = "r_errores.__main__:main"
-angulo = "r_errores.angulo:main"
-constante = "r_errores.constante:main"
-coseno = "r_errores.cos:main"
-division = "r_errores.division:main"
-exponencial = "r_errores.exp:main"
-gauss = "r_errores.gauss:main"
-logaritmo = "r_errores.ln:main"
-porcentaje = "r_errores.porcentaje:main"
-potencia = "r_errores.potencia:main"
-producto = "r_errores.producto:main"
-resta = "r_errores.resta:main"
-seno = "r_errores.sin:main"
-suma = "r_errores.suma:main"
-tangente = "r_errores.tangente:main"
+rerrores = "r_errores.__main__:main"
+rangulo = "r_errores.angulo:main"
+rconstante = "r_errores.constante:main"
+rcoseno = "r_errores.cos:main"
+rdivision = "r_errores.division:main"
+rexponencial = "r_errores.exp:main"
+rgauss = "r_errores.gauss:main"
+rlogaritmo = "r_errores.ln:main"
+rporcentaje = "r_errores.porcentaje:main"
+rpotencia = "r_errores.potencia:main"
+rproducto = "r_errores.producto:main"
+rresta = "r_errores.resta:main"
+rseno = "r_errores.sin:main"
+rsuma = "r_errores.suma:main"
+rtangente = "r_errores.tangente:main"
 
 [tool.setuptools]
 packages = ["r_errores"]
+
+[project.optional-dependencies]
+gui = ["PySide6>=6.6"]
