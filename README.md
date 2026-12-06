@@ -82,4 +82,4 @@ python -m unittest discover -s tests
 
 ## Licencia
 
-GPL-3.0-or-later (ver el encabezado de cada archivo; falta añadir el archivo `LICENSE`).
+GPL-3.0-or-later.
